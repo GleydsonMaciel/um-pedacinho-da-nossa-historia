@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9ee">
+<title>Um pedacinho da nossa história</title>
+<style>
+:root{--rose:#b86f88;--deep:#704457;--ink:#624b55;--paper:#fffaf8;--blush:#f8e9ee;--line:#ead5dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#fff9f8,#f8e9ee 55%,#fffaf8);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,textarea{font:inherit}
+.hero{min-height:76vh;display:grid;place-items:center;text-align:center;padding:60px 22px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✿";position:absolute;color:#d9a7b8;opacity:.45;font-size:90px}
+.hero:before{left:7%;top:15%;transform:rotate(-18deg)}.hero:after{right:8%;bottom:12%;font-size:70px}
+.hero-inner{max-width:720px;position:relative;z-index:1}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--rose)}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.04;font-weight:normal;color:var(--deep);margin:18px 0}
+.subtitle{font-size:18px;line-height:1.7;max-width:520px;margin:0 auto 30px}
+.btn{border:0;border-radius:999px;padding:13px 22px;background:var(--rose);color:white;cursor:pointer;box-shadow:0 7px 18px #b86f8830;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#a65d77}
+section{width:min(980px,calc(100% - 34px));margin:0 auto;padding:48px 0}
+.section-head{text-align:center;margin-bottom:28px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+h2{font-size:clamp(30px,5vw,42px);font-weight:normal;color:var(--deep);margin:10px 0}
+.section-desc{font-size:16px;line-height:1.6}
+.toolbar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.photo-card{background:#fff;padding:12px 12px 18px;box-shadow:0 9px 25px #71475a18;transform:rotate(var(--tilt));transition:.25s}
+.photo-card:hover{transform:rotate(0) translateY(-5px)}
+.photo-frame{aspect-ratio:4/4.3;background:#f2e2e7;display:grid;place-items:center;overflow:hidden;position:relative}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-placeholder{color:#ad8292;text-align:center;padding:12px;font:13px Arial,sans-serif}
+.photo-placeholder span{display:block;font-size:30px;margin-bottom:8px}
+.caption{display:block;width:100%;border:0;border-bottom:1px solid #ead5dc;background:transparent;text-align:center;color:var(--deep);padding:12px 3px 4px;outline:none;font-size:15px}
+.remove-photo{display:block;margin:12px auto 0;border:1px solid #e7cbd5;background:#fff7f9;color:#9b536d;border-radius:999px;padding:7px 12px;font:12px Arial,sans-serif;cursor:pointer}
+.remove-photo:hover{background:#f7e3e9}
+.add-card{min-height:230px;border:1px dashed #d7a8b8;border-radius:5px;background:#fff9fa;color:#98677a;display:grid;place-items:center;text-align:center;padding:20px;cursor:pointer}
+.add-card strong{display:block;font-size:30px;font-weight:normal;margin-bottom:8px}
+.letter-wrap{max-width:720px;margin:auto;background:var(--paper);padding:clamp(24px,6vw,55px);box-shadow:0 12px 35px #71475a14;border:1px solid #f0e0e4;position:relative}
+.letter-wrap:before{content:"";position:absolute;inset:9px;border:1px solid #f0e0e4;pointer-events:none}
+.letter-top{text-align:center;color:var(--rose);font-size:27px;margin-bottom:20px}
+.letter-title{font-size:28px;color:var(--deep);font-style:italic;margin:0 0 20px}
+textarea{width:100%;min-height:250px;resize:vertical;border:0;background:transparent;color:var(--ink);font:17px/1.85 Georgia,serif;outline:none;position:relative;z-index:1}
+.letter-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.secondary{background:#f1dce4;color:var(--deep);box-shadow:none}
+.note{text-align:center;font:12px/1.5 Arial,sans-serif;color:#9b7c89;margin-top:12px}
+footer{text-align:center;padding:45px 20px 60px;color:#946c7d;font-size:15px}
+.heart{color:#c47791}
+@media(max-width:650px){.gallery{grid-template-columns:repeat(2,1fr);gap:13px}.photo-card{padding:8px 8px 13px}.add-card{min-height:180px}.subtitle{font-size:16px}}
+@media(max-width:390px){.gallery{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">com carinho, para você</div>
+    <h1>Um pedacinho<br>da nossa história</h1>
+    <p class="subtitle">Algumas lembranças merecem ser guardadas com carinho. Este cantinho é para celebrar os momentos, as risadas e a amizade que tornam tudo mais especial.</p>
+    <a class="btn" href="#lembrancas" style="text-decoration:none;display:inline-block">Conhecer nossas lembranças ↓</a>
+  </div>
+</header>
+
+<main>
+<section id="lembrancas">
+  <div class="section-head">
+    <div class="kicker">pequenos momentos, grandes lembranças</div>
+    <h2>Nossas lembranças</h2>
+    <p class="section-desc">Algumas lembranças que guardam um pouquinho da nossa história.</p>
+  </div>
+  <div class="toolbar">
+    <label class="btn" for="photoInput">＋ Adicionar fotos</label>
+    <input id="photoInput" type="file" accept="image/*" multiple hidden>
+    <button class="btn secondary" id="resetGallery" type="button">Restaurar exemplos</button>
+  </div>
+  <div class="gallery" id="gallery"></div>
+  <p class="note">Toque nas legendas para editá-las. As fotos desta galeria já fazem parte do site.</p>
+</section>
+
+<section id="cartinha">
+  <div class="section-head">
+    <div class="kicker">um carinho em forma de palavras</div>
+    <h2>Uma cartinha para você</h2>
+    <p class="section-desc">Tem coisas que merecem ser ditas com calma.</p>
+  </div>
+  <div class="letter-wrap">
+    <div class="letter-top">♡ ✧ ♡</div>
+    <h3 class="letter-title" contenteditable="true" spellcheck="false">Oi, minha pequena...</h3>
+    <textarea id="letter" aria-label="Escreva sua cartinha">Oi, Minha pequena...
+Queria reservar um espacinho para te lembrar o quanto sua amizade é especial para mim.
+
+Obrigado pelas conversas, pelas risadas, pelos momentos simples e por deixar meus dias mais leves. Às vezes, a gente nem percebe a diferença que faz na vida de alguém, mas sua presença faz a diferença na minha.
+
+Espero que, quando olhar para este cantinho, você se lembre de que tem alguém aqui que torce muito por você e deseja te ver feliz.
+
+Você é uma menina de luz, amor e paz na vida de todos, obrigado por tudo irmã.
+
+Esse ano foi muito complicado para você. Sabemos que foram muitos desafios e dores que vão demorem muito para se curar, mas quero deixar bem claro aqui pequena, o irmão está sempre com você independente de tudo e todos!
+
+Com carinho,
+Gleydson Vinnicius Sales Maciel (irmão) ❤️</textarea>
+    <div class="letter-actions">
+      <button class="btn" id="saveLetter" type="button">Guardar minha cartinha</button>
+      <button class="btn secondary" id="printLetter" type="button">Imprimir / salvar em PDF</button>
+    </div>
+    <p class="note" id="saveStatus">Edite o texto acima para deixar a mensagem com a sua cara.</p>
+  </div>
+</section>
+</main>
+<footer>
+  Feito com carinho e um pouquinho de saudade boa. <span class="heart">♥</span>
+</footer>
+
+<script>
+const gallery = document.getElementById('gallery');
+const input = document.getElementById('photoInput');
+const defaultCaptions = ['Um momento especial','Daqueles dias bons','Uma lembrança querida','Mais uma história'];
+let photos = [];
+
+function makeCard(photo, index){
+  const card = document.createElement('article');
+  card.className = 'photo-card';
+  card.style.setProperty('--tilt', index % 2 ? '1.5deg' : '-1.5deg');
+  const frame = document.createElement('div');
+  frame.className = 'photo-frame';
+  if(photo.url){
+    const img = document.createElement('img');
+    img.src = photo.url; img.alt = photo.caption || 'Foto de uma lembrança';
+    frame.appendChild(img);
+  } else {
+    const placeholder = document.createElement('div');
+    placeholder.className = 'photo-placeholder';
+    placeholder.innerHTML = '<span>♡</span>Adicione uma foto<br>especial aqui';
+    frame.appendChild(placeholder);
+  }
+  const caption = document.createElement('input');
+  caption.className = 'caption'; caption.value = photo.caption || 'Uma lembrança especial';
+  caption.setAttribute('aria-label','Legenda da foto');
+  caption.addEventListener('input', () => { photos[index].caption = caption.value; });
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'remove-photo';
+  remove.textContent = '✕ Remover foto';
+  remove.setAttribute('aria-label', 'Remover esta foto');
+  remove.addEventListener('click', () => {
+    photos.splice(index, 1);
+    render();
+  });
+  card.append(frame, caption, remove);
+  return card;
+}
+function render(){
+  gallery.innerHTML = '';
+  photos.forEach((photo,i)=>gallery.appendChild(makeCard(photo,i)));
+  const add = document.createElement('label');
+  add.className = 'add-card'; add.htmlFor = 'photoInput';
+  add.innerHTML = '<div><strong>＋</strong>Adicionar mais uma<br>lembrança</div>';
+  gallery.appendChild(add);
+}
+function seed(){
+  photos = [
+    {url:'fotos/foto-01.png',caption:'Zoiuda'},
+    {url:'fotos/foto-02.jpeg',caption:'Minha Gordinha!'},
+    {url:'fotos/foto-03.png',caption:'O mural mais importante de'},
+    {url:'fotos/foto-04.jpeg',caption:'Dois loucos se entendem!'},
+    {url:'fotos/foto-05.jpeg',caption:'Primeiro dia que cuidei de v'},
+    {url:'fotos/foto-06.jpeg',caption:'O buchinho que amo deixar'}
+  ];
+  render();
+}
+input.addEventListener('change', async e=>{
+  const files = [...e.target.files].filter(f=>f.type.startsWith('image/'));
+  for(const file of files){
+    const url = await new Promise(resolve=>{
+      const reader = new FileReader(); reader.onload=()=>resolve(reader.result); reader.readAsDataURL(file);
+    });
+    photos.push({url,caption:file.name.replace(/\.[^.]+$/,'').replace(/[_-]/g,' ')});
+  }
+  render(); input.value='';
+});
+document.getElementById('resetGallery').addEventListener('click',()=>{
+  if(confirm('Restaurar os espaços iniciais da galeria? As fotos adicionadas nesta sessão serão removidas.')) seed();
+});
+const letter = document.getElementById('letter');
+const saved = localStorage.getItem('surpresa-cartinha');
+if(saved) letter.value = saved;
+document.getElementById('saveLetter').addEventListener('click',()=>{
+  localStorage.setItem('surpresa-cartinha',letter.value);
+  document.getElementById('saveStatus').textContent='Sua cartinha foi guardada neste navegador. ❤️';
+});
+document.getElementById('printLetter').addEventListener('click',()=>window.print());
+seed();
+</script>
+</body>
+</html>
